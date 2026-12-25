@@ -144,6 +144,27 @@ if (publication.thumbnail) {
   
   content.appendChild(venueContainer);
 
+  if (publication.deployments?.length) {
+    const deployments = publication.deployments;
+    const deploymentLine = document.createElement('div');
+    deploymentLine.className = 'pub-deployment';
+    deploymentLine.append('Deployed in peer review at ');
+
+    deployments.forEach(({ venue, link }, index) => {
+      if (index > 0) {
+        deploymentLine.append(index === deployments.length - 1 ? ' and ' : ', ');
+      }
+
+      const conferenceLink = document.createElement('a');
+      conferenceLink.href = link;
+      conferenceLink.textContent = venue;
+      deploymentLine.append(conferenceLink);
+    });
+
+    deploymentLine.append('.');
+    content.appendChild(deploymentLine);
+  }
+
 // Presentations (plain text, one per line)
 if (publication.presentations && publication.presentations.length > 0) {
   const presContainer = document.createElement('div');

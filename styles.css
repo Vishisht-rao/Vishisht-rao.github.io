@@ -222,6 +222,16 @@ section {
   color: var(--text-secondary);
 }
 
+.pub-deployment {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pub-deployment a {
+  text-decoration: underline;
+}
+
 .pub-award {
   font-size: 0.85rem;
   font-weight: 500;
